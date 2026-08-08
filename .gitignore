@@ -2,3 +2,7 @@
 *.bak
 *.bkp
 *.csv
+
+# Claude Code
+CLAUDE.md
+.claude/
