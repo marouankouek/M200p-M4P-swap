@@ -16,3 +16,6 @@ sonar.conf
 KlipperScreen.conf
 timelapse.cfg
 print_area_bed_mesh.cfg
+
+# macOS
+.DS_Store
