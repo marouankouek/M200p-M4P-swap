@@ -6,3 +6,13 @@
 # Claude Code
 CLAUDE.md
 .claude/
+
+# Personal / install-specific (kept local)
+sync-to-cb1.sh
+pull-from-cb1.sh
+moonraker.conf
+crowsnest.conf
+sonar.conf
+KlipperScreen.conf
+timelapse.cfg
+print_area_bed_mesh.cfg
