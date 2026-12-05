@@ -144,7 +144,7 @@ machine) and drive the strip (R+G+B tied) from FAN2 as an `[output_pin]`.
 ```
 printer.cfg              loader: mainsail.cfg, config/*.cfg, Macros/*.cfg
 config/mcu.cfg           MCU serial
-config/printer.cfg       kinematics and limits (cartesian, 200 mm/s, 1500 mm/s²)
+config/motion.cfg        kinematics and limits (cartesian, 200 mm/s, 1500 mm/s²)
 config/steppers.cfg      X / Y / Z steppers and endstops
 config/drivers.cfg       TMC2209 settings X / Y / Z
 config/extruder.cfg      extruder, AD8495 hotend sensor, PID
@@ -203,8 +203,9 @@ The nozzle is the probe: touching any of the 5 pads closes the circuit on PC14.
 - **`PAD_PROBE`** probes 5 points on each pad (median per pad), fits a plane, reports
   how much the center bulges, and which of the 3 bed screws to raise and by how much.
   Set `variable_screw_pitch` to your screw's pitch.
-- **`PROBE_Z0`** probes the center pad and sets Z0 with `SET_GCODE_OFFSET` (contact
-  height + 0.035 mm). `START_PRINT` runs it before every print.
+- **`PROBE_Z0`** first dabs the center pad once off-center (the first touch can read low
+  if ooze is on the tip), then probes the center and sets Z0 with `SET_GCODE_OFFSET`
+  (contact height + 0.035 mm). `START_PRINT` runs it before every print.
 
 Measured pad layout: corner pads 15 x 15 mm centred at X/Y 18.5 and 185, center pad
 30 x 30 mm at 100, 100.
@@ -214,7 +215,8 @@ Measured pad layout: corner pads 15 x 15 mm centred at X/Y 18.5 and 185, center 
 - Slicer end G-code: `END_PRINT`
 - `START_PRINT`: home, heat the bed, nozzle to 150 °C, `PROBE_Z0`, heat to print
   temperature, purge line along the front edge.
-- `END_PRINT`: heaters off, lower the bed 10 mm, park at X0 Y0, clear the offset.
+- `END_PRINT`: heaters off, lower the bed 10 mm, park at X0 Y0, then lower the bed to
+  the bottom under power before switching the motors off (otherwise it drops on its own).
 - Pause / resume / cancel come from Mainsail's `mainsail.cfg`. While paused, the idle
   timeout is raised to 1 h, because **the Z screw backdrives**: if the motors switch off,
   the bed drops and the print is lost. For the same reason Z must be rehomed after any
